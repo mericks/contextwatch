@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ContextWatch | Agent-Instruction Supply Chain Observability</title>
+    <meta name="description" content="ContextWatch introduces observability for the source-controlled AI and agent instruction layer.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="index.html">
+          <img src="assets/contextwatch-mark-only-square.png" alt="" width="42" height="42">
+          <span>ContextWatch</span>
+        </a>
+        <div class="nav-links">
+          <a href="security/index.html">Security Brief</a>
+          <a href="technical/index.html">Technical Demo</a>
+          <a href="https://github.com/grafana/H-17-contextwatch">Repository</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">Grafana Labs Hackathon 17</p>
+          <h1>ContextWatch</h1>
+          <p class="hero-copy"><span class="hero-copy-lead">Observability for the Agent-Instruction Supply Chain.</span><br>See the durable, source-controlled instructions that steer AI agents<br>before they become invisible operating behavior.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="security/index.html">Read the Security Brief</a>
+            <a class="button secondary" href="technical/index.html">See the Technical Demo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band white">
+        <div class="container">
+          <p class="section-kicker">Why this matters</p>
+          <h2 class="section-heading">AI adoption is creating<br>a new operating layer.</h2>
+          <p class="section-lead">Employees are not only chatting with models. Teams are committing instructions into source control: repo guidance, skills, commands, prompts, plugin packs, and install paths. Those files tell agents how to work, what data to handle, when to ask for approval, and where to act.</p>
+
+          <div class="executive-carousel cards" data-carousel>
+            <div class="carousel-window">
+              <div class="carousel-track">
+                <div class="carousel-slide fact is-active" data-carousel-slide>
+                  <span class="carousel-orbit" aria-hidden="true"><span class="carousel-icon">Risk</span></span>
+                  <span class="carousel-meta">01 / 04 | Governance</span>
+                  <strong>The risk is not experimentation.</strong>
+                  <p>The risk is experimentation becoming durable company process<br>without inventory, ownership, reviewability, or consistent boundaries.</p>
+                </div>
+                <div class="carousel-slide fact" data-carousel-slide>
+                  <span class="carousel-orbit" aria-hidden="true"><span class="carousel-icon">Pre</span></span>
+                  <span class="carousel-meta">02 / 04 | Pre-runtime</span>
+                  <strong>The signal lives before runtime.</strong>
+                  <p>Runtime AI observability explains what happened when an agent ran.<br>ContextWatch explains which instructions existed before that run.</p>
+                </div>
+                <div class="carousel-slide fact" data-carousel-slide>
+                  <span class="carousel-orbit" aria-hidden="true"><span class="carousel-icon">Org</span></span>
+                  <span class="carousel-meta">03 / 04 | Operating model</span>
+                  <strong>The audience is broader than security.</strong>
+                  <p>Security gets prioritization.<br>Executives get governance context.<br>Platform leaders get standardization signals.<br>Engineers get a practical improvement queue.</p>
+                </div>
+                <div class="carousel-slide fact" data-carousel-slide>
+                  <span class="carousel-orbit" aria-hidden="true"><span class="carousel-icon">Scope</span></span>
+                  <span class="carousel-meta">04 / 04 | Scope</span>
+                  <strong>The story stays precise.</strong>
+                  <p>ContextWatch does not monitor employees' AI usage.<br>It observes source-controlled instruction posture.</p>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-controls" aria-label="Executive brief carousel controls">
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous executive brief item">&lt;</button>
+              <div class="carousel-dots" aria-label="Choose executive brief item">
+                <button class="carousel-dot is-active" type="button" data-carousel-dot="0" aria-label="Show item 1"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot="1" aria-label="Show item 2"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot="2" aria-label="Show item 3"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot="3" aria-label="Show item 4"></button>
+              </div>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next executive brief item">&gt;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <p class="section-kicker">The instruction layer</p>
+          <h2 class="section-heading">From source-controlled instructions to reviewable posture.</h2>
+          <p class="section-lead">ContextWatch scans selected repositories for durable AI and agent instruction assets, emits metadata-only records, and turns them into a Grafana dashboard story.</p>
+
+          <div class="path" aria-label="ContextWatch workflow">
+            <div class="path-step">
+              <span>1</span>
+              <h3>Instruction assets</h3>
+              <p>AGENTS.md, CLAUDE.md, SKILL.md, prompts, commands, plugin-pack assets, MCP config, installers, copied files, and generated guidance.</p>
+            </div>
+            <div class="path-step">
+              <span>2</span>
+              <h3>Deterministic scan</h3>
+              <p>The scanner inventories assets and applies review-oriented rules for ownership, approval boundaries, sensitive data guidance, duplication, and drift.</p>
+            </div>
+            <div class="path-step">
+              <span>3</span>
+              <h3>Metadata records</h3>
+              <p>JSONL records capture repos, paths, severity, evidence level, reasons, remediation, similarity groups, repo role, and visibility without raw source excerpts.</p>
+            </div>
+            <div class="path-step">
+              <span>4</span>
+              <h3>Grafana story</h3>
+              <p>Dashboards show where instruction risk concentrates, how it spreads, who can improve it, and what data layer should come next.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band dark">
+        <div class="container">
+          <p class="section-kicker">From posture to action</p>
+          <h2 class="section-heading">Security posture with executive interpretation.</h2>
+          <p class="section-lead">The dashboard starts with risk concentration and review priority, then translates the same evidence into engineering improvement and business context.</p>
+
+          <div class="dashboard-preview" aria-label="Dashboard concept preview">
+            <div class="preview-header">
+              <strong>ContextWatch Security Posture</strong>
+              <div class="preview-tabs" aria-label="Dashboard sections">
+                <span class="active">Overview</span>
+                <span>Ownership</span>
+                <span>Policy Drift</span>
+                <span>Engineering Improvement</span>
+                <span>Executive Lens</span>
+              </div>
+            </div>
+            <div class="preview-body">
+              <div class="metric-grid">
+                <div class="metric">
+                  <span>Instruction assets</span>
+                  <strong>6,358</strong>
+                </div>
+                <div class="metric">
+                  <span>Findings</span>
+                  <strong>3,897</strong>
+                </div>
+                <div class="metric">
+                  <span>Rules</span>
+                  <strong>SQ001-SQ006</strong>
+                </div>
+                <div class="metric">
+                  <span>Boundary</span>
+                  <strong>Metadata only</strong>
+                </div>
+              </div>
+              <div class="bar-list" aria-label="Posture themes">
+                <div class="bar-row">
+                  <span>Ownership</span>
+                  <div class="bar-track"><div class="bar-fill" style="width: 82%"></div></div>
+                  <span>82</span>
+                </div>
+                <div class="bar-row">
+                  <span>Policy</span>
+                  <div class="bar-track"><div class="bar-fill" style="width: 58%"></div></div>
+                  <span>58</span>
+                </div>
+                <div class="bar-row">
+                  <span>Sprawl</span>
+                  <div class="bar-track"><div class="bar-fill" style="width: 73%"></div></div>
+                  <span>73</span>
+                </div>
+                <div class="bar-row">
+                  <span>Drift</span>
+                  <div class="bar-track"><div class="bar-fill" style="width: 42%"></div></div>
+                  <span>42</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band white">
+        <div class="container">
+          <p class="section-kicker">Built for the whole loop</p>
+          <h2 class="section-heading">One evidence layer.<br>Four useful conversations.</h2>
+          <div class="grid four cards">
+            <article class="card audience">
+              <div>
+                <p class="audience-label">Security</p>
+                <h3>Prioritize review</h3>
+                <p>Find source-controlled instructions with missing owners, sensitive-data handling gaps, outward actions without approval language, and unmanaged distribution paths.</p>
+              </div>
+              <a href="security/index.html">Open brief</a>
+            </article>
+            <article class="card audience">
+              <div>
+                <p class="audience-label">CIO / CTO</p>
+                <h3>See standardization pressure</h3>
+                <p>Understand where AI work is becoming durable engineering infrastructure and where reusable instruction packs need platform support.</p>
+              </div>
+              <a href="security/index.html#next-layer">Planned data layers</a>
+            </article>
+            <article class="card audience">
+              <div>
+                <p class="audience-label">Engineering</p>
+                <h3>Improve team codebases</h3>
+                <p>Turn findings into small pull requests: add owners, clarify approval boundaries, document data handling, and consolidate copied skills.</p>
+              </div>
+              <a href="technical/index.html">Inspect demo</a>
+            </article>
+            <article class="card audience">
+              <div>
+                <p class="audience-label">Executive</p>
+                <h3>Govern adoption responsibly</h3>
+                <p>See how employee AI experimentation becomes repeatable process, and where governance must scale before instruction assets spread unchecked.</p>
+              </div>
+              <a href="#public-boundary">Read boundary</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="public-boundary">
+        <div class="container">
+          <p class="section-kicker">What it does, precisely</p>
+          <h2 class="section-heading">What ContextWatch does and does not.</h2>
+          <ul class="brief-list">
+            <li>
+              <strong>It does</strong>
+              <span>Observe source-controlled AI and agent instruction posture across selected repositories.</span>
+            </li>
+            <li>
+              <strong>It does not</strong>
+              <span>Monitor runtime prompts, model calls, traces, cost, quality, or every employee's AI usage.</span>
+            </li>
+            <li>
+              <strong>It does</strong>
+              <span>Emit metadata-only records for assets, findings, runs, similarity groups, reasons, evidence spans, and remediation guidance.</span>
+            </li>
+            <li>
+              <strong>It does not</strong>
+              <span>Act as policy enforcement, a compliance grade, or a replacement for runtime AI observability.</span>
+            </li>
+          </ul>
+          <div class="section-actions">
+            <a class="button light" href="security/index.html">Read the Security Brief</a>
+            <a class="button light" href="technical/index.html">See the Technical Demo</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a href="https://devpost.team/grafana-bl/projects/20099">ContextWatch | Grafana Labs Hackathon 17</a>
+        <a href="https://github.com/grafana/H-17-contextwatch">github.com/grafana/H-17-contextwatch</a>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const carousel = document.querySelector("[data-carousel]");
+
+        if (!carousel) {
+          return;
+        }
+
+        const slides = Array.from(carousel.querySelectorAll("[data-carousel-slide]"));
+        const dots = Array.from(carousel.querySelectorAll("[data-carousel-dot]"));
+        const previous = carousel.querySelector("[data-carousel-prev]");
+        const next = carousel.querySelector("[data-carousel-next]");
+        let activeIndex = 0;
+
+        const showSlide = (index) => {
+          activeIndex = (index + slides.length) % slides.length;
+
+          slides.forEach((slide, slideIndex) => {
+            const isActive = slideIndex === activeIndex;
+            slide.classList.toggle("is-active", isActive);
+            slide.setAttribute("aria-hidden", String(!isActive));
+          });
+
+          dots.forEach((dot, dotIndex) => {
+            dot.classList.toggle("is-active", dotIndex === activeIndex);
+          });
+        };
+
+        carousel.classList.add("is-carousel-ready");
+        previous.addEventListener("click", () => showSlide(activeIndex - 1));
+        next.addEventListener("click", () => showSlide(activeIndex + 1));
+        dots.forEach((dot, dotIndex) => {
+          dot.addEventListener("click", () => showSlide(dotIndex));
+        });
+        showSlide(0);
+      })();
+    </script>
+  </body>
+</html>

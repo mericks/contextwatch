@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ContextWatch Technical Demo</title>
+    <meta name="description" content="Technical demo notes for ContextWatch static scanning, JSONL telemetry, Alloy, Loki, and Grafana.">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="../index.html">
+          <img src="../assets/contextwatch-mark-only-square.png" alt="" width="42" height="42">
+          <span>ContextWatch</span>
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Home</a>
+          <a href="../security/index.html">Security Brief</a>
+          <a href="index.html">Technical Demo</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="band dark">
+        <div class="container">
+          <p class="section-kicker">How it works</p>
+          <h1>Static scan, metadata records, Grafana dashboard.</h1>
+          <p class="hero-copy">ContextWatch is a Go POC that scans selected local repositories for agent-instruction assets, emits append-only JSONL, and feeds Grafana through Loki-compatible ingestion.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="../security/index.html">Read the Security Brief</a>
+            <a class="button secondary" href="../index.html">Back to Product Story</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band white">
+        <div class="container">
+          <p class="section-kicker">Scan to dashboard</p>
+          <h2 class="section-heading">The demo path is intentionally simple.</h2>
+          <div class="path" aria-label="Technical workflow">
+            <div class="path-step">
+              <span>1</span>
+              <h3>Configure repos</h3>
+              <p>Choose local repositories, visibility, dataset labels, and whether a repo is a workload or instruction-pack source.</p>
+            </div>
+            <div class="path-step">
+              <span>2</span>
+              <h3>Run scanner</h3>
+              <p>The Go CLI inventories assets and applies SQ001-SQ006 without calling external model APIs.</p>
+            </div>
+            <div class="path-step">
+              <span>3</span>
+              <h3>Emit JSONL</h3>
+              <p>Runs, assets, findings, and similarity groups are emitted as append-only records. Summaries and manifests remain review artifacts.</p>
+            </div>
+            <div class="path-step">
+              <span>4</span>
+              <h3>View in Grafana</h3>
+              <p>Alloy tails approved JSONL records, pushes them to Loki, and Grafana panels parse high-cardinality fields from the JSON body.</p>
+            </div>
+          </div>
+
+          <pre class="code-block"><code>go run ./cmd/contextwatch scan \
+  --config examples/grafana-cloud-demo.yaml \
+  --out ./out/cloud-feed/contextwatch \
+  --dataset candidate
+
+go run ./cmd/contextwatch version</code></pre>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <p class="section-kicker">Inspect the evidence</p>
+          <h2 class="section-heading">Everything is inspectable.</h2>
+          <div class="grid three cards">
+            <div class="card">
+              <h3>JSONL records</h3>
+              <p><code>runs.jsonl</code>, <code>assets.jsonl</code>, <code>findings.jsonl</code>, and <code>similarity_groups.jsonl</code> are append-only telemetry records.</p>
+            </div>
+            <div class="card">
+              <h3>Review artifacts</h3>
+              <p><code>summary.json</code>, scan manifests, and optional local replay snapshots make rule tuning and broad-scan validation repeatable.</p>
+            </div>
+            <div class="card">
+              <h3>Dashboard assets</h3>
+              <p>The repo includes a Loki-backed Grafana dashboard JSON plus a static review page for local inspection.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band dark">
+        <div class="container">
+          <p class="section-kicker">Labels stay boring</p>
+          <h2 class="section-heading">Low-cardinality labels.<br>Rich JSON body.</h2>
+          <p class="section-lead">The Alloy example labels stable selectors such as record type, dataset, ruleset version, repo, visibility, role, ownership state, and severity. Paths, rule IDs, reasons, owner values, hashes, and evidence spans stay in the JSON body and are parsed by Grafana queries.</p>
+          <pre class="code-block"><code>{
+  "record_type": "finding",
+  "dataset": "candidate",
+  "repo": "example-service",
+  "repo_role": "workload",
+  "rule_id": "SQ003",
+  "severity": "high",
+  "reason": "external action without nearby approval language",
+  "remediation": "add human approval guidance before outward actions"
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="band white">
+        <div class="container">
+          <p class="section-kicker">Safe by default</p>
+          <h2 class="section-heading">The scanner treats<br>source text as sensitive.</h2>
+          <ul class="brief-list">
+            <li>
+              <strong>No raw excerpts</strong>
+              <span>Public records are metadata-only by default. Redacted excerpts require an explicit debug flag and are not used for live telemetry.</span>
+            </li>
+            <li>
+              <strong>Local snapshots stay local</strong>
+              <span>Replay snapshots can preserve source text for rule tuning, but they are written under ignored local output and must not be pushed to Loki.</span>
+            </li>
+            <li>
+              <strong>Cardinality stays controlled</strong>
+              <span>Fields such as paths, owner values, rule IDs, hashes, and evidence spans are parsed from JSON rather than promoted to Loki labels.</span>
+            </li>
+            <li>
+              <strong>Static rules are honest</strong>
+              <span>Findings are deterministic and review-oriented. They can have false positives and false negatives, so the dashboard prioritizes human review.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <p class="section-kicker">Where to inspect</p>
+          <h2 class="section-heading">Where to inspect the project.</h2>
+          <div class="grid four cards inspect-links">
+            <a class="card inspect-card" href="https://mericks.github.io/contextwatch/">
+              <span class="inspect-icon" aria-hidden="true">Web</span>
+              <h3>Public website</h3>
+              <p>GitHub Pages destination for the product story, security brief, and technical demo once published.</p>
+            </a>
+            <a class="card inspect-card" href="https://contextwatch.grafana.net/d/mirzvfn/b2623da?orgId=1&amp;from=now-7d&amp;to=now&amp;timezone=browser&amp;var-dataset=candidate-org&amp;var-repo_role=.%2A&amp;var-repo_visibility=.%2A&amp;var-severity=.%2A&amp;var-rule_id=.%2A&amp;var-drilldown_repo=&amp;var-ruleset_version-2=&amp;var-ruleset_version=2026-06-29.v8&amp;dtab=Security-Posture-Overview">
+              <span class="inspect-icon" aria-hidden="true">Dash</span>
+              <h3>Grafana dashboard</h3>
+              <p>Live security posture view with filters for dataset, repo role, visibility, severity, rule, and drilldown context.</p>
+            </a>
+            <a class="card inspect-card" href="https://github.com/grafana/H-17-contextwatch">
+              <span class="inspect-icon" aria-hidden="true">Repo</span>
+              <h3>Repository</h3>
+              <p>Source code, scanner rules, dashboard artifacts, Alloy config, examples, and project documentation.</p>
+            </a>
+            <a class="card inspect-card" href="https://devpost.team/grafana-bl/projects/20099">
+              <span class="inspect-icon" aria-hidden="true">H17</span>
+              <h3>Hackathon project</h3>
+              <p>Official project entry for judges and Grafana Labs employees reviewing Hackathon 17 submissions.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>ContextWatch Technical Demo</span>
+        <a href="../security/index.html">Security Brief</a>
+      </div>
+    </footer>
+  </body>
+</html>

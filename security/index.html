@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ContextWatch Security Brief</title>
+    <meta name="description" content="Security posture brief for ContextWatch, the agent-instruction supply chain observability POC.">
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="../index.html">
+          <img src="../assets/contextwatch-mark-only-square.png" alt="" width="42" height="42">
+          <span>ContextWatch</span>
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Home</a>
+          <a href="index.html">Security Brief</a>
+          <a href="../technical/index.html">Technical Demo</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="band dark">
+        <div class="container">
+          <p class="section-kicker">Security posture</p>
+          <h1>Security posture for source-controlled AI instructions.</h1>
+          <p class="hero-copy">ContextWatch helps security teams answer a new review question: which durable agent instructions exist, who owns them, where do they spread, and what risks should be reviewed first?</p>
+          <div class="hero-actions">
+            <a class="button primary" href="../technical/index.html">See the Technical Demo</a>
+            <a class="button secondary" href="../index.html">Back to Product Story</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band white">
+        <div class="container">
+          <p class="section-kicker">What security can ask</p>
+          <h2 class="section-heading">The brief is organized around review priority.</h2>
+          <div class="grid three cards">
+            <div class="card">
+              <h3>Where is the instruction surface?</h3>
+              <p>Inventory repo-level guidance, skills, commands, prompts, plugin packs, MCP configs, installers, copied instructions, and generated instruction files.</p>
+            </div>
+            <div class="card">
+              <h3>Who is accountable?</h3>
+              <p>Use ownership state and owner source to separate explicit ownership, inline owner signals, catchall coverage, uncovered paths, and missing ownership.</p>
+            </div>
+            <div class="card">
+              <h3>What should be reviewed first?</h3>
+              <p>Prioritize findings by severity, category, evidence level, confidence, repo visibility, repo role, reason, and remediation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <p class="section-kicker">Review signals</p>
+          <h2 class="section-heading">Deterministic signals, built for human review.</h2>
+          <p class="section-lead">The rules are not a compliance grade. They are explainable heuristics that make the instruction layer easier to inventory, triage, and improve.</p>
+
+          <div class="rule-table">
+            <div class="rule-row">
+              <strong class="rule-id">SQ001</strong>
+              <strong>Missing owner signal</strong>
+              <span>Flags instruction assets without strong ownership so teams can add CODEOWNERS coverage or inline owner metadata.</span>
+            </div>
+            <div class="rule-row">
+              <strong class="rule-id">SQ002</strong>
+              <strong>Unreviewed distribution asset</strong>
+              <span>Surfaces install or distribution paths that can spread agent instructions without a clear review boundary.</span>
+            </div>
+            <div class="rule-row">
+              <strong class="rule-id">SQ003</strong>
+              <strong>External action without approval</strong>
+              <span>Identifies instructions that reference outward actions such as posting, sending, publishing, merging, or writing without nearby approval language.</span>
+            </div>
+            <div class="rule-row">
+              <strong class="rule-id">SQ004</strong>
+              <strong>Sensitive data without boundary</strong>
+              <span>Finds instructions that reference secrets, tokens, credentials, customer data, or internal data without nearby handling guidance.</span>
+            </div>
+            <div class="rule-row">
+              <strong class="rule-id">SQ005</strong>
+              <strong>Duplicated instruction name</strong>
+              <span>Groups same-name instructions so reviewers can spot copied patterns, inconsistent guidance, and candidates for shared instruction packs.</span>
+            </div>
+            <div class="rule-row">
+              <strong class="rule-id">SQ006</strong>
+              <strong>Generated instruction drift</strong>
+              <span>Flags generated or copied instruction assets that need source provenance or a maintained source of truth.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band dark">
+        <div class="container">
+          <p class="section-kicker">How to read the posture</p>
+          <h2 class="section-heading">The dashboard tells one security story, then lets each audience drill deeper.</h2>
+          <div class="grid two cards">
+            <div class="card">
+              <h3>Security posture overview</h3>
+              <p>Shows top review targets, high-severity findings, risk contribution, ownership coverage, repo visibility, and workload versus instruction-pack posture.</p>
+            </div>
+            <div class="card">
+              <h3>Ownership and accountability</h3>
+              <p>Explains explicit, inline, catchall, uncovered, and none ownership states so triage can start with maintainability.</p>
+            </div>
+            <div class="card">
+              <h3>Policy drift</h3>
+              <p>Focuses on sensitive data handling and external action boundaries, where source-controlled instructions can encode consequential behavior.</p>
+            </div>
+            <div class="card">
+              <h3>Engineering improvement</h3>
+              <p>Turns the same evidence into fixable repo/path work: add owners, clarify approval language, document data handling, and consolidate duplicates.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band white">
+        <div class="container">
+          <p class="section-kicker">Telemetry boundary</p>
+          <h2 class="section-heading">Evidence without exposure.</h2>
+          <p class="section-lead">ContextWatch inspects source-controlled instruction files, then emits only the metadata needed for review: repo, path, rule, severity, evidence spans, reasons, and remediation. Raw instruction text stays out of live telemetry.</p>
+          <div class="grid three cards">
+            <div class="card">
+              <h3>Inspects for analysis</h3>
+              <p>Instruction files, CODEOWNERS signals, config paths, generated headers, and similarity inputs needed for deterministic scanning.</p>
+            </div>
+            <div class="card">
+              <h3>Emits to Grafana</h3>
+              <p>Append-only run, asset, finding, and similarity_group records with metadata-only evidence and remediation guidance.</p>
+            </div>
+            <div class="card">
+              <h3>Does not observe</h3>
+              <p>Runtime prompts, model calls, traces, cost, quality, employee AI usage, or raw instruction excerpts.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Why this matters:</strong>
+            <p>The dashboard makes durable AI instruction posture visible without copying sensitive instruction source into the observability stack.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="next-layer">
+        <div class="container">
+          <p class="section-kicker">Planned data layers</p>
+          <h2 class="section-heading">What would make the story stronger next.</h2>
+          <p class="section-lead">ContextWatch already turns source-controlled instruction posture into reviewable security evidence. These future enrichments would connect that posture to accountable teams, business priority, remediation progress, and real-world adoption.</p>
+          <div class="grid three cards">
+            <div class="card">
+              <h3>Repo, team, and service mapping</h3>
+              <p>Service catalog metadata, CODEOWNERS teams, and repo metadata would let engineers filter to their services and help security route remediation cleanly.</p>
+            </div>
+            <div class="card">
+              <h3>Service criticality</h3>
+              <p>Trusted business context would separate low-impact instruction drift from findings in critical deployment, customer-facing, or regulated systems.</p>
+            </div>
+            <div class="card">
+              <h3>Remediation workflow state</h3>
+              <p>Issue, pull request, exception, and resolution status would show whether instruction risk is being accepted, assigned, fixed, or reduced over time.</p>
+            </div>
+            <div class="card">
+              <h3>Runtime AI correlation</h3>
+              <p>Pairing source-controlled posture with approved runtime AI observability would distinguish unused guidance from instructions actively steering agents.</p>
+            </div>
+            <div class="card">
+              <h3>Instruction-pack reach</h3>
+              <p>Distribution and install signals would show where shared skills, prompts, and commands are copied or reused so platform teams can maintain common patterns at the source.</p>
+            </div>
+            <div class="card">
+              <h3>Repo-level summary telemetry</h3>
+              <p>Append-only summary records would precompute per-repo posture, ownership coverage, and risk totals so Grafana can answer executive questions faster.</p>
+            </div>
+          </div>
+          <div class="section-actions">
+            <a class="button light" href="../technical/index.html">See the Technical Demo</a>
+            <a class="button light" href="../index.html">Back to Product Story</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>ContextWatch Security Brief</span>
+        <a href="../technical/index.html">Technical Demo</a>
+      </div>
+    </footer>
+  </body>
+</html>
